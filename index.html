@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weaving Vibes — Premium Hemp & Sustainable Textiles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:    #F4F0E8;
+  --cream2:   #EDE8DF;
+  --white:    #FDFCFA;
+  --green:    #2C4A2A;
+  --green-lt: #4A7248;
+  --sand:     #C4A97A;
+  --charcoal: #1C1C1C;
+  --mid:      #5A5A5A;
+  --light:    #909090;
+  --serif:    'Cormorant Garamond', Georgia, serif;
+  --sans:     'Jost', system-ui, sans-serif;
+  --r:        16px;
+  --r-lg:     24px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 48px;
+  background: rgba(244,240,232,0.95);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(0,0,0,.07);
+}
+.logo img { height: 34px; display: block; }
+.nav-cta {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--green);
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 13px; font-weight: 500;
+  letter-spacing: .04em;
+  padding: 10px 22px;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: background .2s;
+}
+.nav-cta:hover { background: var(--green-lt); }
+
+/* ── HERO ── */
+.hero {
+  padding-top: 68px;
+  min-height: 100svh;
+  background: var(--cream);
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-photos {
+  position: relative;
+  height: 90vh;
+  min-height: 560px;
+}
+.photo {
+  position: absolute;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 18px 56px rgba(0,0,0,.13), 0 4px 16px rgba(0,0,0,.07);
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.photo-main {
+  width: 420px; height: 520px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+/* ── HERO TEXT ── */
+.hero-text { padding: 40px 56px 40px 12px; }
+.hero-pre {
+  font-family: var(--sans);
+  font-size: 13px; font-weight: 400;
+  color: var(--mid);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--sans);
+  font-size: clamp(2.4rem, 3.6vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.015em;
+  color: var(--charcoal);
+  margin-bottom: 18px;
+}
+.hero-sub {
+  font-size: 15px; font-weight: 300; line-height: 1.8;
+  color: var(--mid);
+  max-width: 400px;
+  margin-bottom: 36px;
+}
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ── BUTTONS ── */
+.btn-wa {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--green); color: var(--white);
+  font-family: var(--sans); font-size: 13px; font-weight: 500;
+  letter-spacing: .03em;
+  padding: 12px 26px; border-radius: 100px;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: background .2s, transform .15s;
+  white-space: nowrap;
+}
+.btn-wa:hover { background: var(--green-lt); transform: translateY(-1px); }
+.btn-ghost {
+  display: inline-flex; align-items: center;
+  background: transparent; color: var(--charcoal);
+  font-family: var(--sans); font-size: 13px; font-weight: 500;
+  padding: 11px 24px; border-radius: 100px;
+  border: 1.5px solid rgba(0,0,0,.2);
+  text-decoration: none;
+  transition: border-color .2s, color .2s;
+}
+.btn-ghost:hover { border-color: var(--green); color: var(--green); }
+
+/* ── TICKER ── */
+.ticker-wrap { background: var(--green); padding: 11px 0; overflow: hidden; }
+.ticker-track {
+  display: flex; width: max-content;
+  animation: ticker 32s linear infinite;
+}
+.ticker-track span {
+  white-space: nowrap; padding: 0 36px;
+  font-family: var(--sans); font-size: 11px; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(255,255,255,.75);
+}
+.ticker-track .dot { color: var(--sand); padding: 0 4px; font-size: 14px; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── SECTIONS ── */
+section { padding: 84px 48px; }
+.section-inner { max-width: 1120px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--sans); font-size: 11px; font-weight: 600;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--green-lt); margin-bottom: 10px;
+}
+h2.sh {
+  font-family: var(--sans);
+  font-size: clamp(1.9rem, 2.8vw, 2.7rem);
+  font-weight: 700; line-height: 1.12;
+  letter-spacing: -.015em;
+  color: var(--charcoal); margin-bottom: 18px;
+}
+.section-p {
+  font-size: 15.5px; font-weight: 300; line-height: 1.8;
+  color: var(--mid); max-width: 580px; margin-bottom: 40px;
+}
+
+/* ── PAIN ── */
+.pain { background: var(--white); }
+.pain-head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 48px; }
+.pain-head .section-p { margin-bottom: 0; }
+.pain-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-bottom: 44px; }
+.pain-card {
+  background: var(--cream);
+  border-radius: var(--r-lg);
+  padding: 30px 26px;
+  border-top: 3px solid var(--green);
+}
+.pain-icon { font-size: 26px; margin-bottom: 12px; }
+.pain-card h3 {
+  font-family: var(--sans); font-size: 1rem; font-weight: 600;
+  color: var(--charcoal); margin-bottom: 8px; line-height: 1.3;
+}
+.pain-card p { font-size: 14px; font-weight: 300; color: var(--mid); line-height: 1.75; }
+.pain-cta { display: flex; justify-content: center; }
+
+/* ── ADVANTAGE ── */
+.advantage { background: var(--cream); }
+.adv-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.adv-img-wrap { position: relative; }
+.adv-img {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  box-shadow: 0 20px 60px rgba(0,0,0,.11);
+}
+.adv-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.adv-badge {
+  position: absolute; bottom: -16px; right: -16px;
+  background: var(--green); color: var(--white);
+  border-radius: 50%; width: 112px; height: 112px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; box-shadow: 0 8px 24px rgba(44,74,42,.3);
+}
+.adv-badge-num { font-family: var(--sans); font-size: 1.8rem; font-weight: 700; line-height: 1; }
+.adv-badge-lbl { font-size: 9px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; opacity: .8; margin-top: 2px; line-height: 1.3; }
+.adv-list { list-style: none; margin: 28px 0 36px; }
+.adv-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 18px 0; border-bottom: 1px solid rgba(0,0,0,.07);
+}
+.adv-item:first-child { border-top: 1px solid rgba(0,0,0,.07); }
+.adv-dot {
+  flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); margin-top: 7px;
+}
+.adv-item h4 { font-size: 14.5px; font-weight: 600; color: var(--charcoal); margin-bottom: 3px; }
+.adv-item p { font-size: 13.5px; font-weight: 300; color: var(--mid); line-height: 1.7; }
+
+/* ── STATS ── */
+.stats { background: var(--green); padding: 60px 48px; }
+.stats-inner {
+  max-width: 1120px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4,1fr);
+}
+.stat-item {
+  text-align: center; padding: 12px 16px;
+  border-right: 1px solid rgba(255,255,255,.15);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: var(--sans); font-size: 2.8rem; font-weight: 700;
+  color: var(--white); line-height: 1; margin-bottom: 8px;
+}
+.stat-lbl { font-size: 11px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+
+/* ── EXPERIENCE ── */
+.experience { background: var(--white); }
+.exp-head { text-align: center; margin-bottom: 52px; }
+.exp-head .section-p { margin: 0 auto; max-width: 500px; }
+.exp-head h2.sh { margin-bottom: 14px; }
+.exp-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-bottom: 44px; }
+.exp-card {
+  background: var(--cream);
+  border-radius: var(--r-lg); padding: 34px 28px;
+  transition: transform .2s, box-shadow .2s;
+}
+.exp-card:hover { transform: translateY(-4px); box-shadow: 0 14px 36px rgba(0,0,0,.08); }
+.exp-big {
+  font-family: var(--sans); font-size: 2.8rem; font-weight: 700;
+  color: var(--green); line-height: 1; margin-bottom: 10px;
+}
+.exp-card h3 { font-size: 15px; font-weight: 600; color: var(--charcoal); margin-bottom: 8px; }
+.exp-card p { font-size: 14px; font-weight: 300; color: var(--mid); line-height: 1.7; }
+.exp-cta { display: flex; justify-content: center; }
+
+/* ── BOOKING ── */
+.booking { background: var(--cream); }
+.booking-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; align-items: start; }
+.booking-note {
+  background: var(--white); border-radius: var(--r);
+  padding: 18px 20px; font-size: 14px; font-weight: 300;
+  color: var(--mid); line-height: 1.65;
+  border-left: 3px solid var(--green-lt);
+}
+.form-card {
+  background: var(--white); border-radius: var(--r-lg);
+  padding: 38px 34px; box-shadow: 0 6px 36px rgba(0,0,0,.07);
+}
+.form-card h3 {
+  font-family: var(--sans); font-size: 1.3rem; font-weight: 600;
+  color: var(--charcoal); margin-bottom: 26px;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fg { margin-bottom: 14px; }
+.fg label {
+  display: block; font-size: 10px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--light); margin-bottom: 5px;
+}
+.fg input, .fg select {
+  width: 100%; padding: 11px 14px;
+  border: 1.5px solid rgba(0,0,0,.1); border-radius: 10px;
+  background: var(--cream); font-family: var(--sans); font-size: 14px; font-weight: 300;
+  color: var(--charcoal); outline: none; transition: border-color .2s; -webkit-appearance: none;
+}
+.fg input:focus, .fg select:focus { border-color: var(--green); background: var(--white); }
+.fg input::placeholder { color: #bbb; }
+.focus-opts { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 5px; }
+.fo { position: relative; }
+.fo input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
+.fo label {
+  display: block; padding: 10px 8px; border-radius: 10px;
+  border: 1.5px solid rgba(0,0,0,.1); background: var(--cream);
+  font-size: 12px; font-weight: 400; text-align: center; cursor: pointer;
+  color: var(--mid); transition: all .18s; line-height: 1.35;
+  letter-spacing: 0; text-transform: none;
+}
+.fo input[type="radio"]:checked + label { border-color: var(--green); background: var(--green); color: var(--white); }
+.form-submit {
+  width: 100%; margin-top: 22px;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  background: var(--green); color: var(--white);
+  font-family: var(--sans); font-size: 13.5px; font-weight: 500;
+  letter-spacing: .03em; padding: 14px; border: none; border-radius: 100px;
+  cursor: pointer; transition: background .2s, transform .15s;
+}
+.form-submit:hover { background: var(--green-lt); transform: translateY(-1px); }
+.form-submit:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+/* ── FORM SUCCESS STATE ── */
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+}
+.form-success.visible { display: block; }
+.form-success-icon { font-size: 48px; margin-bottom: 16px; }
+.form-success h4 {
+  font-family: var(--sans); font-size: 1.2rem; font-weight: 600;
+  color: var(--charcoal); margin-bottom: 10px;
+}
+.form-success p { font-size: 14px; font-weight: 300; color: var(--mid); line-height: 1.7; }
+
+/* ── FORM ERROR ── */
+.form-error {
+  display: none;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: #fff0f0;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #c0392b;
+  border-left: 3px solid #c0392b;
+}
+.form-error.visible { display: block; }
+
+/* ── TRUST ── */
+.trust { background: var(--white); padding: 60px 48px; }
+.trust-inner { max-width: 1120px; margin: 0 auto; }
+.trust-top {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+  background: var(--cream); border-radius: var(--r-lg);
+  padding: 32px 36px; margin-bottom: 32px;
+}
+.tq h4 { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--green); margin-bottom: 8px; }
+.tq p { font-size: 14px; font-weight: 300; color: var(--mid); line-height: 1.75; }
+.trust-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.badge-label { font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--light); margin-right: 4px; }
+.badge {
+  padding: 7px 16px; border-radius: 100px;
+  border: 1.5px solid rgba(44,74,42,.22);
+  font-size: 12px; font-weight: 500; color: var(--green);
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--charcoal); color: rgba(255,255,255,.4);
+  text-align: center; padding: 22px 48px; font-size: 13px; font-weight: 300;
+}
+footer a { color: var(--sand); text-decoration: none; }
+footer a:hover { color: var(--white); }
+
+/* ── FLOATING WA ── */
+.wa-float {
+  position: fixed; bottom: 24px; right: 24px; z-index: 300;
+  width: 52px; height: 52px; border-radius: 50%; background: #25D366;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 18px rgba(37,211,102,.38); text-decoration: none;
+  transition: transform .2s;
+}
+.wa-float:hover { transform: scale(1.1); }
+.wa-icon { width: 28px; height: 28px; fill: white; }
+
+@media (max-width: 900px) {
+  nav { padding: 12px 18px; }
+  .logo img { height: 26px; }
+  .nav-cta { padding: 9px 16px; font-size: 12px; }
+  .nav-cta svg { width: 13px; height: 13px; }
+
+  section { padding: 56px 20px; }
+
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: 60px;
+  }
+  .hero-photos { order: 1; height: 96vw; min-height: 380px; max-height: 460px; margin-bottom: 6px; }
+  .hero-text { order: 2; padding: 0 22px 36px; }
+
+  .hero-pre { font-size: 12px; margin-bottom: 12px; }
+  .hero h1 { font-size: 2.1rem; margin-bottom: 12px; }
+  .hero-sub { font-size: 14px; max-width: 100%; margin-bottom: 22px; }
+
+  .photo-main {
+    width: 72vw; height: 88vw; max-width: 320px; max-height: 420px;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 22px 48px rgba(0,0,0,.18), 0 6px 18px rgba(0,0,0,.1);
+  }
+
+  .hero-btns { flex-direction: column; align-items: stretch; gap: 10px; }
+  .btn-wa { font-size: 13.5px; padding: 14px 20px; justify-content: center; width: 100%; }
+  .btn-ghost {
+    border: none; padding: 4px; font-size: 13px; font-weight: 400;
+    color: var(--mid); text-decoration: underline; text-align: center;
+    justify-content: center;
+  }
+
+  .ticker-wrap {
+    padding: 9px 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+  }
+  .ticker-track { animation-duration: 24s; }
+  .ticker-track span { font-size: 10px; padding: 0 22px; letter-spacing: .1em; }
+  .ticker-track .dot { padding: 0 2px; font-size: 12px; }
+
+  .pain-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 36px; }
+  .pain-head .section-p { font-size: 14px; }
+
+  .pain-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-bottom: 36px;
+    border-top: 1px solid rgba(0,0,0,.1);
+  }
+  .pain-card {
+    background: transparent;
+    border-top: none;
+    border-bottom: 1px solid rgba(0,0,0,.1);
+    border-radius: 0;
+    padding: 22px 4px 22px 0;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 14px;
+    align-items: start;
+  }
+  .pain-icon { font-size: 20px; margin-bottom: 0; grid-row: 1 / 3; }
+  .pain-card h3 { font-size: 15px; margin-bottom: 6px; }
+  .pain-card p { font-size: 13.5px; }
+
+  .adv-layout { grid-template-columns: 1fr; gap: 30px; }
+  .adv-img { aspect-ratio: 4/3; }
+  .adv-badge { width: 78px; height: 78px; bottom: -12px; right: 14px; }
+  .adv-badge-num { font-size: 1.3rem; }
+  .adv-badge-lbl { font-size: 7.5px; }
+  .adv-item h4 { font-size: 14px; }
+  .adv-item p { font-size: 13px; }
+
+  .stats { padding: 36px 20px; }
+  .stats-inner { grid-template-columns: 1fr 1fr; gap: 26px 0; }
+  .stat-num { font-size: 2.1rem; }
+  .stat-lbl { font-size: 9.5px; }
+
+  .exp-cards { grid-template-columns: 1fr; gap: 14px; }
+  .exp-card { padding: 26px 22px; }
+  .exp-big { font-size: 2.2rem; }
+
+  .booking-layout { grid-template-columns: 1fr; gap: 24px; }
+  .booking-note { font-size: 13px; padding: 16px 18px; }
+
+  .form-card {
+    padding: 28px 22px;
+    border-top: 3px solid var(--green);
+    border-radius: 0 0 var(--r-lg) var(--r-lg);
+  }
+  .form-card h3 { font-size: 1.15rem; margin-bottom: 20px; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  .fg input, .fg select { padding: 12px 14px; font-size: 14px; }
+  .focus-opts { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .fo label { font-size: 11.5px; padding: 12px 6px; }
+  .form-submit { font-size: 12.5px; padding: 14px; }
+
+  .trust { padding: 44px 20px; }
+  .trust-top { grid-template-columns: 1fr; padding: 22px 18px; gap: 20px; }
+  .badge { font-size: 11px; padding: 6px 13px; }
+
+  .wa-float { width: 46px; height: 46px; bottom: 18px; right: 18px; }
+  .wa-icon { width: 24px; height: 24px; }
+}
+
+@media (max-width: 420px) {
+  .hero h1 { font-size: 1.75rem; }
+  .focus-opts { grid-template-columns: 1fr; }
+  .stats-inner { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING WA -->
+<a class="wa-float" href="https://wa.me/918655644784?text=Hi%2C%20I%27d%20like%20to%20book%20an%20appointment%20to%20visit%20the%20Weaving%20Vibes%20store." target="_blank" aria-label="Chat on WhatsApp">
+  <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.121.554 4.11 1.523 5.836L.057 23.25l5.565-1.459A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.645-.51-5.162-1.4l-.37-.22-3.302.866.88-3.214-.242-.373A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+  </svg>
+</a>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="https://weavingvibes.com" target="_blank">
+    <img src="https://weavingvibes.com/cdn/shop/files/WV-Canva-Logo-1-1_b2793124-e179-4d02-a07e-6b00432c176a.png?v=1735047573" alt="Weaving Vibes">
+  </a>
+  <a class="nav-cta" href="https://wa.me/918655644784?text=Hi%2C%20I%27d%20like%20to%20book%20an%20appointment%20to%20visit%20the%20Weaving%20Vibes%20store." target="_blank">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.121.554 4.11 1.523 5.836L.057 23.25l5.565-1.459A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.645-.51-5.162-1.4l-.37-.22-3.302.866.88-3.214-.242-.373A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    Chat to Visit
+  </a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-photos">
+    <div class="photo photo-main">
+      <img src="static/Creatives2.jpg.jpg" alt="Weaving Vibes Fabric Collection">
+    </div>
+  </div>
+  <div class="hero-text">
+    <p class="hero-pre">Premium Hemp & Sustainable Textiles for<br>Independent Labels, Boutiques & Exporters</p>
+    <h1>Move From Concept<br>to Collection.</h1>
+    <p class="hero-sub">Bringing 36 years of weaving legacy and 150+ unique fabric innovations straight to your production line. Advanced-finish softness, verified traceability, ready-stock sampling from just 0.5 meters.</p>
+    <div class="hero-btns">
+      <a class="btn-wa" href="https://wa.me/918655644784?text=Hi%2C%20I%27d%20like%20to%20book%20an%20appointment%20to%20visit%20the%20Weaving%20Vibes%20store." target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.121.554 4.11 1.523 5.836L.057 23.25l5.565-1.459A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.645-.51-5.162-1.4l-.37-.22-3.302.866.88-3.214-.242-.373A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Chat to Visit
+      </a>
+      <a class="btn-ghost" href="#booking">Book Appointment</a>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span>100% Hemp</span><span class="dot">✦</span>
+    <span>Hemp + Bamboo</span><span class="dot">✦</span>
+    <span>AZO-Free Dyes</span><span class="dot">✦</span>
+    <span>250,000 m / Month</span><span class="dot">✦</span>
+    <span>Sample from 0.5m</span><span class="dot">✦</span>
+    <span>ISO Certified</span><span class="dot">✦</span>
+    <span>PETA Vegan Approved</span><span class="dot">✦</span>
+    <span>36 Years of Weaving Legacy</span><span class="dot">✦</span>
+    <span>SGS Lab Verified</span><span class="dot">✦</span>
+    <span>100% Hemp</span><span class="dot">✦</span>
+    <span>Hemp + Bamboo</span><span class="dot">✦</span>
+    <span>AZO-Free Dyes</span><span class="dot">✦</span>
+    <span>250,000 m / Month</span><span class="dot">✦</span>
+    <span>Sample from 0.5m</span><span class="dot">✦</span>
+    <span>ISO Certified</span><span class="dot">✦</span>
+    <span>PETA Vegan Approved</span><span class="dot">✦</span>
+    <span>36 Years of Weaving Legacy</span><span class="dot">✦</span>
+    <span>SGS Lab Verified</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- PAIN -->
+<section class="pain">
+  <div class="section-inner">
+    <div class="pain-head">
+      <div>
+        <p class="eyebrow">The Problem with Sourcing Today</p>
+        <h2 class="sh">Sourcing Shouldn't Cap<br>Your Brand's Growth.</h2>
+      </div>
+      <p class="section-p">In an industry governed by rigid launch timelines and shifting seasonal trends, finding a reliable textile partner shouldn't be a gamble. We understand the daily friction design houses face.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-icon">📦</div>
+        <h3>The Deadstock Liability</h3>
+        <p>Rigid 500-meter minimums trap your liquid capital inside unused warehouse rolls before a single garment is even tested.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🧵</div>
+        <h3>The Scratchy Texture Stereotype</h3>
+        <p>Low-grade yarns yield stiff, unwearable textiles that fail to reflect the premium standard your clients expect.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🔍</div>
+        <h3>The Sourcing Transparency Gap</h3>
+        <p>With regulations tightening globally, a lack of verified certifications and composition tracking leaves your label vulnerable.</p>
+      </div>
+    </div>
+    <div class="pain-cta">
+      <a class="btn-wa" href="https://wa.me/918655644784?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20Weaving%20Vibes%20fabrics." target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.121.554 4.11 1.523 5.836L.057 23.25l5.565-1.459A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.645-.51-5.162-1.4l-.37-.22-3.302.866.88-3.214-.242-.373A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Chat to Visit Our Store
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="section-inner">
+    <div class="booking-layout">
+      <div>
+        <p class="eyebrow">Plan Your Visit</p>
+        <h2 class="sh">Book an Appointment<br>or Virtual Consultation.</h2>
+        <p class="section-p">Select a time slot to visit our store in person, or set up a virtual video curation call if you're sourcing from outside Mumbai.</p>
+        <div class="booking-note">
+          🎁 <strong>Swatch Catalog Access</strong> — Secure your appointment and unlock our full digital swatch catalog. Swatches shipped within 48 hours for out-of-city orders.
+        </div>
+      </div>
+
+      <div class="form-card" id="formCard">
+        <!-- Default form view -->
+        <div id="formBody">
+          <h3>Sourcing Consultation Intake</h3>
+          <div class="form-row">
+            <div class="fg">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" placeholder="Your name">
+            </div>
+            <div class="fg">
+              <label for="phone">WhatsApp / Phone</label>
+              <input type="tel" id="phone" placeholder="XXXXX XXXXX">
+            </div>
+          </div>
+          <div class="fg">
+            <label for="company">Design Label / Company Name</label>
+            <input type="text" id="company" placeholder="Your brand or company">
+          </div>
+          <div class="form-row">
+            <div class="fg">
+              <label for="city">City</label>
+              <input type="text" id="city" placeholder="Where are you based?">
+            </div>
+            <div class="fg">
+              <label for="visitType">Visit Type</label>
+              <select id="visitType">
+                <option value="">Select...</option>
+                <option value="In-Person Store Visit">In-Person Store Visit</option>
+                <option value="Virtual Video Call">Virtual Video Call</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg">
+            <label>Your Primary Focus</label>
+            <div class="focus-opts">
+              <div class="fo">
+                <input type="radio" name="focus" id="f1" value="Apparel & Fine Fashion">
+                <label for="f1">Apparel &amp;<br>Fine Fashion</label>
+              </div>
+              <div class="fo">
+                <input type="radio" name="focus" id="f2" value="Home Furnishing & Decor">
+                <label for="f2">Home Furnishing<br>&amp; Decor</label>
+              </div>
+              <div class="fo">
+                <input type="radio" name="focus" id="f3" value="Accessories">
+                <label for="f3">Accessories</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-error" id="formError"></div>
+
+          <button class="form-submit" id="submitBtn" onclick="submitForm()">
+            🔒 Secure My Appointment &amp; Unlock Swatch Catalog
+          </button>
+        </div>
+
+        <!-- Success state -->
+        <div class="form-success" id="formSuccess">
+          <div class="form-success-icon">✅</div>
+          <h4>You're on the list!</h4>
+          <p>We've received your details and will reach out on WhatsApp within 24 hours to confirm your appointment slot and share the swatch catalog link.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGE -->
+<section class="advantage">
+  <div class="section-inner">
+    <div class="adv-layout">
+      <div class="adv-img-wrap">
+        <div class="adv-img">
+          <img src="static/Weaving Vibes - Bhiwandi Plant-12.jpg.jpg" alt="Weaving Vibes Fabric">
+        </div>
+        <div class="adv-badge">
+          <div class="adv-badge-num">36</div>
+          <div class="adv-badge-lbl">Years of<br>Legacy</div>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">The Weaving Vibes Advantage</p>
+        <h2 class="sh">Where Craftsmanship<br>Meets Modern Production.</h2>
+        <p class="section-p" style="margin-bottom:0">We produce up to 250,000 meters of premium fabric every 30 days — leveraging deep ancestral textile roots to create an ecosystem where sustainability and predictable commercial production coexist.</p>
+        <ul class="adv-list">
+          <li class="adv-item">
+            <div class="adv-dot"></div>
+            <div>
+              <h4>Agile 0.5-Meter Sampling</h4>
+              <p>Ditch the heavy upfront risks. Cut prototypes, test fitment, and run wash assessments using our ready-stock rolls — no commitment needed.</p>
+            </div>
+          </li>
+          <li class="adv-item">
+            <div class="adv-dot"></div>
+            <div>
+              <h4>Advanced-Finish Softness</h4>
+              <p>Export-quality long-staple yarns with proprietary finishing. Luxurious fluid drape and naturally grows softer with every wash.</p>
+            </div>
+          </li>
+          <li class="adv-item">
+            <div class="adv-dot"></div>
+            <div>
+              <h4>Verified Sourcing & Traceability</h4>
+              <p>Certified alongside Lenzing™, Bemberg™ & Tamboocell™ — with official SGS Lab Test Reports on every purchase.</p>
+            </div>
+          </li>
+        </ul>
+        <a class="btn-wa" href="https://wa.me/918655644784?text=Hi%2C%20I%27d%20like%20to%20book%20an%20appointment%20to%20visit%20the%20Weaving%20Vibes%20store." target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.121.554 4.11 1.523 5.836L.057 23.25l5.565-1.459A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.645-.51-5.162-1.4l-.37-.22-3.302.866.88-3.214-.242-.373A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Chat to Visit Our Store
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">36</div>
+      <div class="stat-lbl">Years of Weaving Legacy</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2.5L</div>
+      <div class="stat-lbl">Metres Produced Monthly</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">150+</div>
+      <div class="stat-lbl">Unique Fabric Innovations</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">0.5m</div>
+      <div class="stat-lbl">Minimum Sample Yardage</div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section class="experience">
+  <div class="section-inner">
+    <div class="exp-head">
+      <p class="eyebrow">Step Into Our Space</p>
+      <h2 class="sh">Touch the Future of<br>Sustainable Fashion.</h2>
+      <p class="section-p">Book a dedicated 1-on-1 appointment with our textile innovation team and visually map out your next collection in person.</p>
+    </div>
+    <div class="exp-cards">
+      <div class="exp-card">
+        <div class="exp-big">150+</div>
+        <h3>In-Store Swatches</h3>
+        <p>Feel varying GSM weights, inspect rich AZO-free color palettes, and discover unique blends under professional lighting.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-big">0.5m</div>
+        <h3>Instant Sampling Access</h3>
+        <p>Walk out with the exact ready-stock yardage you need to start pattern-making and wash-testing immediately.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-big">1:1</div>
+        <h3>Tailored Consulting</h3>
+        <p>Align directly on lead times, custom dyeing options, and documentation requirements for your label's scalability needs.</p>
+      </div>
+    </div>
+    <div class="exp-cta">
+      <a class="btn-wa" href="https://wa.me/918655644784?text=Hi%2C%20I%27d%20like%20to%20book%20an%20appointment%20to%20visit%20the%20Weaving%20Vibes%20store." target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.121.554 4.11 1.523 5.836L.057 23.25l5.565-1.459A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.645-.51-5.162-1.4l-.37-.22-3.302.866.88-3.214-.242-.373A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Chat to Visit Our Store
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust">
+  <div class="trust-inner">
+    <div class="trust-top">
+      <div class="tq">
+        <h4>Our Quality Standard</h4>
+        <p>Standard 5% lot variance on AZO-free solid chemical reactive dyes. Shrinkage strictly optimized to international commercial norms across every batch.</p>
+      </div>
+      <div class="tq">
+        <h4>Certified Ecosystem</h4>
+        <p>Partnered with globally trusted innovators to safeguard customer satisfaction. Every order comes with full SGS Laboratory composition verification documentation.</p>
+      </div>
+    </div>
+    <div class="trust-badges">
+      <span class="badge-label">Certified &amp; Partnered With</span>
+      <span class="badge">Lenzing™</span>
+      <span class="badge">Bemberg™</span>
+      <span class="badge">Tamboocell™</span>
+      <span class="badge">SGS Lab Verified</span>
+      <span class="badge">ISO Certified</span>
+      <span class="badge">PETA Vegan</span>
+      <span class="badge">MSME Registered</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    <a href="https://weavingvibes.com" target="_blank">Weaving Vibes</a> &nbsp;·&nbsp;
+    B2B Hemp & Sustainable Textile Manufacturer, Mumbai &nbsp;·&nbsp;
+    <a href="https://weavingvibes.com/pages/contact" target="_blank">Contact</a> &nbsp;·&nbsp;
+    <a href="https://weavingvibes.com/policies/privacy-policy" target="_blank">Privacy Policy</a>
+  </p>
+</footer>
+
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxt0VVjBr1mJ-ud47-BAtIMVnZRHqjRADFT-W_GQwHpZMexs0tsPf9A9Vz9hHrqPO1C9A/exec';
+
+  async function submitForm() {
+    const fullName   = document.getElementById('fullName').value.trim();
+    const phone      = document.getElementById('phone').value.trim();
+    const company    = document.getElementById('company').value.trim();
+    const city       = document.getElementById('city').value.trim();
+    const visitType  = document.getElementById('visitType').value;
+    const focusEl    = document.querySelector('input[name="focus"]:checked');
+    const primaryFocus = focusEl ? focusEl.value : '';
+
+    const errorEl  = document.getElementById('formError');
+    const submitBtn = document.getElementById('submitBtn');
+
+    // — Basic validation —
+    if (!fullName || !phone || !company || !city || !visitType || !primaryFocus) {
+      errorEl.textContent = 'Please fill in all fields before submitting.';
+      errorEl.classList.add('visible');
+      return;
+    }
+    errorEl.classList.remove('visible');
+
+    // — Loading state —
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting…';
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',           // Apps Script deployed as "Anyone" requires no-cors
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fullName, phone, company, city, visitType, primaryFocus })
+      });
+
+      // no-cors means we can't read the response, but if fetch didn't throw, it went through
+      document.getElementById('formBody').style.display = 'none';
+      document.getElementById('formSuccess').classList.add('visible');
+
+    } catch (err) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = '🔒 Secure My Appointment & Unlock Swatch Catalog';
+      errorEl.textContent = 'Something went wrong. Please try again or WhatsApp us directly.';
+      errorEl.classList.add('visible');
+    }
+  }
+</script>
+
+</body>
+</html>
