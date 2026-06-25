@@ -278,18 +278,32 @@ h2.sh {
 .booking { background: var(--cream); }
 .booking-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; align-items: start; }
 
-/* ── SWATCH CARD ── */
+/* ── SWATCH SECTION (NEW: standalone section, post-booking) ── */
+.swatch-section { background: var(--white); }
+.swatch-layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 56px; align-items: center;
+}
+.swatch-text .section-p { margin-bottom: 28px; }
+.swatch-features { list-style: none; margin-bottom: 0; }
+.swatch-features li {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 14px; font-weight: 300; color: var(--mid);
+  padding: 9px 0;
+}
+.swatch-features li:not(:last-child) { border-bottom: 1px solid rgba(0,0,0,.06); }
+.swatch-features .adv-dot { margin-top: 6px; }
+
 .swatch-card {
   display: block;
   text-decoration: none;
-  background: var(--white);
+  background: var(--cream);
   border-radius: var(--r-lg);
   overflow: hidden;
-  box-shadow: 0 4px 24px rgba(0,0,0,.08);
+  box-shadow: 0 8px 32px rgba(0,0,0,.09);
   transition: transform .2s, box-shadow .2s;
-  margin-top: 28px;
 }
-.swatch-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,.13); }
+.swatch-card:hover { transform: translateY(-4px); box-shadow: 0 16px 44px rgba(0,0,0,.14); }
 .swatch-card-img {
   width: 100%;
   aspect-ratio: 4/3;
@@ -299,25 +313,24 @@ h2.sh {
   width: 100%; height: 100%; object-fit: cover; display: block;
   transition: transform .4s ease;
 }
-.swatch-card:hover .swatch-card-img img { transform: scale(1.03); }
+.swatch-card:hover .swatch-card-img img { transform: scale(1.04); }
 .swatch-card-body {
-  padding: 18px 22px 20px;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 20px 24px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
 }
-.swatch-card-body-text {}
 .swatch-card-body-text h4 {
-  font-family: var(--sans); font-size: 14px; font-weight: 600;
-  color: var(--charcoal); margin-bottom: 3px;
+  font-family: var(--sans); font-size: 15px; font-weight: 600;
+  color: var(--charcoal); margin-bottom: 4px;
 }
 .swatch-card-body-text p {
-  font-size: 12.5px; font-weight: 300; color: var(--mid); line-height: 1.5;
+  font-size: 13px; font-weight: 300; color: var(--mid); line-height: 1.55;
 }
 .swatch-card-arrow {
   flex-shrink: 0;
-  width: 36px; height: 36px; border-radius: 50%;
+  width: 40px; height: 40px; border-radius: 50%;
   background: var(--green); color: var(--white);
   display: flex; align-items: center; justify-content: center;
-  font-size: 16px; transition: background .2s;
+  font-size: 17px; transition: background .2s;
 }
 .swatch-card:hover .swatch-card-arrow { background: var(--green-lt); }
 
@@ -501,11 +514,13 @@ footer a:hover { color: var(--white); }
   /* Booking mobile */
   .booking-layout { grid-template-columns: 1fr; gap: 28px; }
 
-  .swatch-card { margin-top: 20px; }
-  .swatch-card-body { padding: 14px 16px 16px; }
-  .swatch-card-body-text h4 { font-size: 13px; }
-  .swatch-card-body-text p { font-size: 12px; }
-  .swatch-card-arrow { width: 32px; height: 32px; font-size: 14px; }
+  /* Swatch section mobile */
+  .swatch-layout { grid-template-columns: 1fr; gap: 28px; }
+  .swatch-text .section-p { margin-bottom: 22px; }
+  .swatch-card-body { padding: 16px 18px 18px; }
+  .swatch-card-body-text h4 { font-size: 14px; }
+  .swatch-card-body-text p { font-size: 12.5px; }
+  .swatch-card-arrow { width: 36px; height: 36px; font-size: 15px; }
 
   .form-card {
     padding: 28px 22px;
@@ -646,20 +661,6 @@ footer a:hover { color: var(--white); }
         <p class="eyebrow">Plan Your Visit</p>
         <h2 class="sh">Book an Appointment<br>or Virtual Consultation.</h2>
         <p class="section-p">Select a time slot to visit our store in person, or set up a virtual video curation call if you're sourcing from outside Mumbai.</p>
-
-        <!-- Swatch Book Card -->
-        <a class="swatch-card" href="https://weavingvibes.com/products/swatch-book?_pos=1&_psq=swatch&_ss=e&_v=1.0" target="_blank">
-          <div class="swatch-card-img">
-            <img src="static/swatch.jpg" alt="Weaving Vibes Swatch Book">
-          </div>
-          <div class="swatch-card-body">
-            <div class="swatch-card-body-text">
-              <h4>Get the Physical Swatch Book</h4>
-              <p>150+ fabric swatches delivered to your door. Touch before you commit.</p>
-            </div>
-            <div class="swatch-card-arrow">→</div>
-          </div>
-        </a>
       </div>
 
       <!-- Right col: Form -->
@@ -723,6 +724,41 @@ footer a:hover { color: var(--white); }
           <p>We've received your details and will reach out on WhatsApp within 24 hours to confirm your appointment slot and share the swatch catalog link.</p>
         </div>
       </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SWATCH BOOK (moved here, now a full standalone section) -->
+<section class="swatch-section">
+  <div class="section-inner">
+    <div class="swatch-layout">
+
+      <!-- Left: text -->
+      <div class="swatch-text">
+        <p class="eyebrow">Prefer to Feel It First?</p>
+        <h2 class="sh">Get the Physical<br>Swatch Book.</h2>
+        <p class="section-p">Skip the screen entirely. Hold the GSM weight, feel the drape, and check the true color of 150+ fabrics delivered straight to your studio — before you commit to a single order.</p>
+        <ul class="swatch-features">
+          <li><div class="adv-dot"></div><span>150+ fabric swatches across hemp, hemp-bamboo & blends</span></li>
+          <li><div class="adv-dot"></div><span>True-to-batch color, weight & hand-feel</span></li>
+          <li><div class="adv-dot"></div><span>Delivered anywhere — ideal if you're sourcing remotely</span></li>
+        </ul>
+      </div>
+
+      <!-- Right: card -->
+      <a class="swatch-card" href="https://weavingvibes.com/products/swatch-book?_pos=1&_psq=swatch&_ss=e&_v=1.0" target="_blank">
+        <div class="swatch-card-img">
+          <img src="static/swatch.jpg" alt="Weaving Vibes Swatch Book">
+        </div>
+        <div class="swatch-card-body">
+          <div class="swatch-card-body-text">
+            <h4>Order the Swatch Book</h4>
+            <p>150+ fabric swatches delivered to your door. Touch before you commit.</p>
+          </div>
+          <div class="swatch-card-arrow">→</div>
+        </div>
+      </a>
 
     </div>
   </div>
