@@ -414,17 +414,7 @@ h2.sh {
 .form-submit:hover { background: var(--green-lt); transform: translateY(-1px); }
 .form-submit:disabled { opacity: .6; cursor: not-allowed; transform: none; }
 
-/* ── FORM STATES ── */
-.form-success {
-  display: none; text-align: center; padding: 40px 20px;
-}
-.form-success.visible { display: block; }
-.form-success-icon { font-size: 48px; margin-bottom: 16px; }
-.form-success h4 {
-  font-family: var(--sans); font-size: 1.2rem; font-weight: 600;
-  color: var(--charcoal); margin-bottom: 10px;
-}
-.form-success p { font-size: 14px; font-weight: 300; color: var(--mid); line-height: 1.7; }
+/* ── FORM ERROR ── */
 .form-error {
   display: none; margin-top: 12px; padding: 10px 14px;
   background: #fff0f0; border-radius: 10px;
@@ -582,6 +572,24 @@ footer a:hover { color: var(--white); }
   .stats-inner { grid-template-columns: 1fr 1fr; }
 }
 </style>
+<!-- Meta Pixel Code -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', 'YOUR_PIXEL_ID_HERE');
+  fbq('track', 'PageView');
+</script>
+<noscript>
+  <img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID_HERE&ev=PageView&noscript=1"/>
+</noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -761,13 +769,15 @@ footer a:hover { color: var(--white); }
             🔒 Secure My Appointment &amp; Unlock Swatch Catalog
           </button>
         </div>
-
-        <div class="form-success" id="formSuccess">
-          <div class="form-success-icon">✅</div>
-          <h4>You're on the list!</h4>
-          <p>We've received your details and will reach out on WhatsApp within 24 hours to confirm your appointment slot and share the swatch catalog link.</p>
-        </div>
       </div>
+      <!--
+        NOTE: The old inline "success" div (#formSuccess) that appeared
+        on this same page after submission has been REMOVED.
+        On successful submission, submitForm() now redirects the browser
+        to thank-you.html instead — see the script at the bottom of this
+        file. This gives Meta Pixel a distinct URL to track as a
+        conversion event (see thank-you.html for the pixel setup).
+      -->
 
     </div>
   </div>
@@ -902,6 +912,10 @@ footer a:hover { color: var(--white); }
 <script>
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxt0VVjBr1mJ-ud47-BAtIMVnZRHqjRADFT-W_GQwHpZMexs0tsPf9A9Vz9hHrqPO1C9A/exec';
 
+  // NOTE: Update this if thank-you.html is hosted at a different path
+  // relative to this page (e.g. a subfolder).
+  const THANK_YOU_URL = 'thank-you.html';
+
   async function submitForm() {
     const fullName     = document.getElementById('fullName').value.trim();
     const phone        = document.getElementById('phone').value.trim();
@@ -932,8 +946,10 @@ footer a:hover { color: var(--white); }
         body: JSON.stringify({ fullName, phone, company, city, visitType, primaryFocus })
       });
 
-      document.getElementById('formBody').style.display = 'none';
-      document.getElementById('formSuccess').classList.add('visible');
+      // Redirect to the dedicated thank-you page instead of toggling
+      // an inline success div. This gives the page a distinct URL that
+      // Meta Pixel can track as a conversion event on form submission.
+      window.location.href = THANK_YOU_URL;
 
     } catch (err) {
       submitBtn.disabled = false;
